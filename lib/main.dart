@@ -85,7 +85,7 @@ class CoursesApp extends StatelessWidget {
   const CoursesApp({super.key});
   @override
   Widget build(BuildContext context) => GetMaterialApp(
-    title: 'Таймер и HTTP', debugShowCheckedModeBanner: false,
+    title: 'Таймер и HTTP!!!!!!!!', debugShowCheckedModeBanner: false,
     theme: ThemeData(useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff087f74)),
       scaffoldBackgroundColor: const Color(0xfff5f7f8)),

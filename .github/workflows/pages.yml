@@ -3,11 +3,11 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - 'ios_build/**' # Важно: чтобы бот не запустил бесконечный цикл сборок сам на себя
+      - 'ios/**' # Чтобы бот не запускал сам себя после добавления папки ios
   workflow_dispatch:
 
 permissions:
-  contents: write # Разрешаем запись в репозиторий для git push
+  contents: write
   pages: write
   id-token: write
 
@@ -29,18 +29,19 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: flutter build web --release --base-href /CoursesApp/
+
+      # 1. Генерируем недостающую папку ios/
+      - run: flutter create --platforms=ios .
+      # 2. Проверяем, что iOS-проект успешно собирается
       - run: flutter build ios --release --no-codesign
 
-      # Копируем собранный iOS и пушим в репозиторий
-      - name: Commit and push iOS build
+      # 3. Сохраняем сгенерированную папку ios/ в ваш репозиторий
+      - name: Commit and push ios folder
         run: |
-          rm -rf ios_build
-          mkdir -p ios_build
-          cp -R build/ios/iphoneos/Runner.app ios_build/
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add -f ios_build/
-          git commit -m "chore: update ios build" || exit 0
+          git add ios/
+          git commit -m "chore: add ios platform files" || exit 0
           git push
 
       - uses: actions/upload-pages-artifact@v3

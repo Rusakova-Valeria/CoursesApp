@@ -1,15 +1,20 @@
-name: Flutter Web and GitHub Pages
+name: Flutter Web and iOS
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'ios_build/**' # Важно: чтобы бот не запустил бесконечный цикл сборок сам на себя
   workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write # Разрешаем запись в репозиторий для git push
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: macos-latest
@@ -25,17 +30,29 @@ jobs:
       - run: flutter test
       - run: flutter build web --release --base-href /CoursesApp/
       - run: flutter build ios --release --no-codesign
+
+      # Копируем собранный iOS и пушим в репозиторий
+      - name: Commit and push iOS build
+        run: |
+          rm -rf ios_build
+          mkdir -p ios_build
+          cp -R build/ios/iphoneos/Runner.app ios_build/
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -f ios_build/
+          git commit -m "chore: update ios build" || exit 0
+          git push
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest # Деплой оставляем на Linux, он занимает секунды
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-

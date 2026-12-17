@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Основы Flutter",
+    "summary": "Виджеты, вёрстка и состояние",
+    "topics": ["StatelessWidget и StatefulWidget", "Row, Column и ListView", "setState", "Темы оформления"]
+  },
+  {
+    "title": "Асинхронность и сеть",
+    "summary": "Future, HTTP-запросы и JSON",
+    "topics": ["async и await", "Пакет http", "Разбор JSON", "FutureBuilder"]
+  },
+  {
+    "title": "Навигация и состояние",
+    "summary": "Переходы между экранами и GetX",
+    "topics": ["Navigator.push и pop", "Передача данных на экран", "GetxController", "Obx"]
+  },
+  {
+    "title": "Сборка и публикация",
+    "summary": "Web, Android и GitHub Actions",
+    "topics": ["flutter build web", "flutter build apk", "GitHub Pages", "Проверки в Actions"]
+  }
+]

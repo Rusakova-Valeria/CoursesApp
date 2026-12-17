@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'courses_page.dart';
 
 void main() => runApp(const CoursesApp());
 
@@ -107,7 +108,13 @@ class _DemoPageState extends State<DemoPage> {
   void dispose() {Get.delete<DemoController>(); super.dispose();}
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Таймер и HTTP')),
+    appBar: AppBar(title: const Text('Таймер и HTTP'), actions: [
+      TextButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const CoursesPage())),
+        icon: const Icon(Icons.school_outlined), label: const Text('Курсы')),
+      const SizedBox(width: 8),
+    ]),
     body: Align(alignment: Alignment.topCenter, child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 850),
       child: ListView(padding: const EdgeInsets.all(24), children: [
